@@ -1,391 +1,818 @@
-import os
-import re
-import json
-import html
-import requests
-from datetime import datetime, timezone, timedelta
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://autonomous-portfolio-2026.live/">
+    <meta name="theme-color" content="#030509">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230891b2%22/><text x=%2250%22 y=%2268%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>Ω</text></svg>">
+    <title>OmniGaming Intel — Daily Free PC Games, Steam Specials & Meta Intel Hub</title>
+    
+    <!-- Search Engine Indexing & SEO Meta -->
+    <meta name="description" content="Discover daily 100% free PC games, Steam specials, free-to-play drops, live WoW Token market gold pricing, Mythic+ keystone tier lists, and competitive gaming meta builds.">
+    <meta name="keywords" content="free steam games, claim free pc games 2026, steam deals, steam sales today, wow token price live, mythic plus tier list, path of exile 2 economy, gamerpower giveaways, free download games">
+    <meta name="author" content="OmniGaming Intel">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    <!-- Social / Open Graph Meta -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://autonomous-portfolio-2026.live/">
+    <meta property="og:title" content="OmniGaming Intel — Daily Free PC Games, Steam Drops & Pro Meta Deck">
+    <meta property="og:description" content="Track daily free game giveaways, discounts, server economies, and verified competitive builds updated every 24 hours.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="OmniGaming Intel — Daily Free Games & Gaming Meta Hub">
+    <meta name="twitter:description" content="Daily 100% free PC game alerts, Steam specials, and live MMO meta builds.">
+
+    <!-- Schema.org Rich Snippet Structured Data for Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://autonomous-portfolio-2026.live/#website",
+          "url": "https://autonomous-portfolio-2026.live/",
+          "name": "OmniGaming Intel",
+          "description": "Daily 100% Free PC Games, Steam Discounts, and Game Meta Tracker",
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "DataCatalog",
+          "name": "Live Gaming Economy and Deals Feed",
+          "description": "Real-time updates on free Steam game releases, token market trackers, and competitive loadouts."
+        }
+      ]
+    }
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3639279484055527" crossorigin="anonymous"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            950: '#04060a',
+                            900: '#070b14',
+                            850: '#0c1222',
+                            800: '#121b33',
+                            700: '#1b284a'
+                        },
+                        brand: {
+                            cyan: '#00f2fe',
+                            blue: '#3b82f6',
+                            emerald: '#10b981',
+                            amber: '#f59e0b',
+                            purple: '#8b5cf6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background-color: #030509;
+            background-image: 
+                radial-gradient(ellipse 90% 60% at 50% -20%, rgba(14, 165, 233, 0.12), transparent),
+                radial-gradient(ellipse 60% 40% at 90% 30%, rgba(139, 92, 246, 0.08), transparent),
+                radial-gradient(ellipse 70% 50% at 10% 80%, rgba(16, 185, 129, 0.06), transparent);
+            background-attachment: fixed;
+            color: #e2e8f0;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(12, 18, 34, 0.85) 0%, rgba(6, 10, 20, 0.95) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(20px);
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.25);
+        }
+        .code-box {
+            background: rgba(3, 7, 18, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Professional interface polish */
+        .glass-card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+        .glass-card:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0,0,0,.38); }
+        a:focus-visible, button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; border-radius: 8px; }
+        header nav { scrollbar-width: none; }
+        header nav::-webkit-scrollbar { display: none; }
+        header nav a { padding: 6px 2px; }
+        main section h2.font-display { letter-spacing: .02em; }
+        .hero-stat { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); border-radius: 14px; padding: 10px 14px; }
+        @media (max-width: 640px) {
+            h1 { font-size: 30px !important; line-height: 1.15 !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500/30 selection:text-cyan-200 antialiased font-sans">
+
+<!-- TOP STICKY STATUS & MARKET TICKER -->
+<header class="w-full border-b border-slate-800/80 bg-[#030509]/95 sticky top-0 z-50 backdrop-blur-xl">
+    <div class="max-w-[1700px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap justify-between items-center gap-3 text-sm">
+        <div class="flex items-center gap-3.5">
+            <a href="/" class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white font-black font-display text-sm shadow-lg shadow-cyan-500/20">Ω</span>
+                <span class="font-display font-black tracking-wider text-white text-sm">OMNIGAMING<span class="text-cyan-400">INTEL</span></span>
+            </a>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-[11px] font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                Daily Systems Live
+            </span>
+        </div>
+
+        <nav class="flex items-center gap-4 sm:gap-6 text-slate-300 font-medium text-sm overflow-x-auto whitespace-nowrap max-w-full order-3 w-full md:order-none md:w-auto">
+            <a href="#codes" class="hover:text-cyan-400 transition">Codes</a>
+            <a href="#free-games" class="hover:text-cyan-400 transition">Free Games</a>
+            <a href="#trending-topics" class="hover:text-cyan-400 transition">Categories</a>
+            <a href="#meta-builds" class="hover:text-cyan-400 transition">Meta Builds</a>
+            <a href="#dungeon-radar" class="hover:text-cyan-400 transition">Keystone Radar</a>
+            <a href="#faq" class="hover:text-cyan-400 transition">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-4 font-mono text-[11px]">
+            <span class="hidden lg:inline text-slate-300" id="last-updated">Updated Daily</span>
+            <div class="flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-xl text-amber-300">
+                <span>🪙 WoW Token:</span>
+                <span id="token-price" class="text-white font-bold">314,500 Gold</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- RESET & EVENT COUNTDOWN BAR -->
+<div class="w-full border-b border-slate-800/80 bg-[#070b14]">
+    <div id="event-bar" class="max-w-[1700px] mx-auto px-4 sm:px-8 py-2 flex items-center gap-5 overflow-x-auto whitespace-nowrap text-[11px] font-mono text-slate-300" aria-label="Server resets and events"></div>
+</div>
+<script type="application/json" id="events-data">
+<!-- EVENTS_START -->
+[]
+<!-- EVENTS_END -->
+</script>
+
+
+<!-- MAIN CONTENT WRAPPER -->
+<main class="w-full max-w-[1700px] mx-auto px-4 sm:px-8 py-8 flex-1 space-y-10">
+
+    <!-- HERO SHOWCASE -->
+    <section class="relative w-full rounded-3xl overflow-hidden glass-card p-6 sm:p-12 border border-slate-800 shadow-2xl">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=2200&q=80" 
+                 alt="Gaming Meta Visual" 
+                 class="w-full h-full object-cover object-center opacity-25 brightness-75">
+            <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#030509] via-[#030509]/80 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold tracking-wide font-mono">
+                <span>⚡</span> The Competitive Gaming & Free Release Index • 2026
+            </div>
+            <h1 class="text-[32px] sm:text-[40px] lg:text-[44px] font-black text-white font-display tracking-tight leading-none drop-shadow-lg">
+                DAILY FREE PC GAMES, <br class="hidden sm:inline">
+                <span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">STEAM DROPS</span> & META INTEL
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                Your high-speed command terminal for 100% free downloadable PC game claims, Steam discounts, live MMO economies, and high-tier competitive talent trees updated every 24 hours.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+                <a href="#free-games" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition font-mono flex items-center gap-2 shadow-lg shadow-cyan-500/20">
+                    <span>🎁</span> Browse Today's Free Games
+                </a>
+                <a href="#meta-builds" class="px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 font-bold text-sm transition font-mono flex items-center gap-2">
+                    <span>📋</span> Load In-Game Talent Strings
+                </a>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-1 text-sm">
+                <div class="hero-stat"><span class="text-emerald-400 font-bold">100% free</span> <span class="text-slate-300">game claims</span></div>
+                <div class="hero-stat"><span class="text-cyan-300 font-bold">Steam deals</span> <span class="text-slate-300">checked daily</span></div>
+                <div class="hero-stat"><span class="text-amber-300 font-bold">Meta builds</span> <span class="text-slate-300">with copy-ready strings</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MULTI-TOPIC CATEGORY DISCOVERY BAR -->
+    <section id="trending-topics" class="space-y-3">
+        <div class="flex items-center justify-between">
+            <h2 class="text-sm uppercase font-mono font-bold tracking-wider text-slate-300">Explore by Category & Topics</h2>
+            <span class="text-xs text-slate-500 font-mono">Curated Index</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            <a href="https://store.steampowered.com/genre/Free%20to%20Play/" target="_blank" rel="noopener noreferrer" class="glass-card p-4 rounded-2xl text-center group hover:border-cyan-500/40 transition">
+                <span class="text-2xl block mb-1 group-hover:scale-110 transition transform">🎮</span>
+                <span class="text-sm font-bold text-slate-200 group-hover:text-cyan-400 transition block">Steam Free-to-Play</span>
+                <span class="text-[11px] text-slate-300 font-mono">No Purchase Req.</span>
+            </a>
+            <a href="https://store.steampowered.com/search/?filter=topsellers" target="_blank" rel="noopener noreferrer" class="glass-card p-4 rounded-2xl text-center group hover:border-amber-500/40 transition">
+                <span class="text-2xl block mb-1 group-hover:scale-110 transition transform">🔥</span>
+                <span class="text-sm font-bold text-slate-200 group-hover:text-amber-400 transition block">Top Sellers & Deals</span>
+                <span class="text-[11px] text-slate-300 font-mono">Discounts Active</span>
+            </a>
+            <a href="#meta-builds" class="glass-card p-4 rounded-2xl text-center group hover:border-pink-500/40 transition">
+                <span class="text-2xl block mb-1 group-hover:scale-110 transition transform">⚔️</span>
+                <span class="text-sm font-bold text-slate-200 group-hover:text-pink-400 transition block">MMO Meta Specs</span>
+                <span class="text-[11px] text-slate-300 font-mono">Import Strings</span>
+            </a>
+            <a href="#dungeon-radar" class="glass-card p-4 rounded-2xl text-center group hover:border-emerald-500/40 transition">
+                <span class="text-2xl block mb-1 group-hover:scale-110 transition transform">🏆</span>
+                <span class="text-sm font-bold text-slate-200 group-hover:text-emerald-400 transition block">Keystone Push Radar</span>
+                <span class="text-[11px] text-slate-300 font-mono">Mythic+ Tier Lists</span>
+            </a>
+            <a href="https://www.pathofexile2.com" target="_blank" rel="noopener noreferrer" class="glass-card p-4 rounded-2xl text-center group hover:border-sky-500/40 transition">
+                <span class="text-2xl block mb-1 group-hover:scale-110 transition transform">🔮</span>
+                <span class="text-sm font-bold text-slate-200 group-hover:text-sky-400 transition block">Path of Exile 2</span>
+                <span class="text-[11px] text-slate-300 font-mono">Realms & Currency</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- CORE TWO-COLUMN GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- PRIMARY LEFT PANEL (8 COLS) -->
+        <div class="lg:col-span-8 space-y-8">
+
+            <!-- SECTION: PROMO CODE VAULT -->
+            <section id="codes" class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-800 gap-3 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-lg">🔑</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white font-display tracking-wide">Promo &amp; Redeem Code Vault</h2>
+                            <p class="text-xs text-slate-300 mt-0.5">Working codes first. One tap to copy. Expired codes are archived.</p>
+                        </div>
+                    </div>
+                    <a href="https://t.me/AII2026futher" target="_blank" rel="noopener noreferrer" class="self-start sm:self-auto text-[11px] font-mono font-bold text-sky-300 bg-sky-500/10 border border-sky-500/30 px-3 py-1 rounded-full hover:bg-sky-500/20">✈ Get new codes on Telegram</a>
+                </div>
+                <div id="codes-active" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                <p id="codes-empty" class="hidden text-center text-sm text-slate-400 py-6">No verified codes right now. Check back after the next daily update.</p>
+                <details id="codes-archive-wrap" class="mt-5 hidden">
+                    <summary class="cursor-pointer text-xs font-mono font-bold text-slate-400 hover:text-slate-200">Expired codes archive (<span id="codes-archive-n">0</span>)</summary>
+                    <div id="codes-archive" class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 opacity-60"></div>
+                </details>
+                <!-- agent_update.py: write JSON array between markers.
+                     Fields: game,reward,code,verified(YYYY-MM-DD),expires(YYYY-MM-DD|null),status(active|expired),url -->
+                <script type="application/json" id="codes-data">
+<!-- CODES_START -->
+[]
+<!-- CODES_END -->
+                </script>
+            </section>
+
+            <span id="free-drops"></span>
+            <!-- SECTION: DAILY STEAM & 100% FREE GAMES FEED -->
+            <section id="free-games" class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-800 gap-3 mb-6">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <span class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-lg">🎁</span>
+                            <div>
+                                <h2 class="text-2xl font-bold text-white font-display tracking-wide">Daily Free Games & Steam Drops</h2>
+                                <p class="text-xs text-slate-300 mt-0.5">100% off game giveaways, Steam deals, and top new PC releases.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="inline-flex self-start sm:self-auto items-center text-[11px] font-mono font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">
+                        ● Refreshed Every 24h
+                    </span>
+                </div>
+
+                <!-- DYNAMICALLY INJECTED BY agent_update.py -->
+                <div class="mb-5 space-y-3">
+                    <input id="g-search" type="search" placeholder="Search games, e.g. Sims, Steam, itch.io…" aria-label="Search games" class="w-full rounded-xl bg-slate-900/80 border border-slate-700 focus:border-cyan-400 outline-none px-4 py-2.5 text-sm text-white placeholder-slate-500">
+                    <div id="g-filters" class="flex flex-wrap gap-2 text-xs font-mono font-bold">
+                        <button data-f="all" class="gf on">All</button>
+                        <button data-f="free" class="gf">🎁 Free</button>
+                        <button data-f="ending" class="gf">⏳ Ending Soon</button>
+                        <button data-f="lowend" class="gf">💻 Budget PC</button>
+                        <button data-f="high" class="gf">🖥️ High-End</button>
+                        <button data-f="deck" class="gf">🎮 Steam Deck</button>
+                        <button data-f="drop" class="gf">📺 Twitch/Prime Drops</button>
+                        <button data-f="coop" class="gf">🤝 Co-op</button>
+                        <button data-f="deal" class="gf">🔥 Deals</button>
+                    </div>
+                    <p id="g-count" class="text-[11px] font-mono text-slate-400" aria-live="polite"></p>
+                </div>
+                <style>
+                    .gf{padding:6px 12px;border-radius:9999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#cbd5e1;transition:.15s}
+                    .gf:hover{border-color:#22d3ee;color:#67e8f9}
+                    .gf.on{background:#06b6d4;color:#020617;border-color:#06b6d4}
+                </style>
+                <!-- DYNAMICALLY INJECTED BY agent_update.py: write the JSON array between the markers.
+                     Fields: title,url,type(free|deal),platform,price,was,discount,img,end(YYYY-MM-DD|null),checked(YYYY-MM-DD),tags[lowend,coop] -->
+                <script type="application/json" id="games-data">
+<!-- DAILY_GAMES_START -->
+[
+ {"title":"The Sims 4: Free Maker Packs","url":"https://www.gamerpower.com/open/the-sims-4-free-maker-packs","type":"free","platform":"Steam / PC","price":"Free","was":null,"img":"https://cdn.akamai.steamstatic.com/steam/apps/1222670/header.jpg","end":null,"checked":"2026-11-29","tags":["lowend"]},
+ {"title":"Lonely in the Winter (itch.io) Giveaway","url":"https://www.gamerpower.com/open/lonely-in-the-winter-itch-io-giveaway","type":"free","platform":"itch.io","price":"Free","was":"$2.99","img":null,"end":null,"checked":"2026-11-29","tags":["lowend"]},
+ {"title":"Ba Bị (itch.io) Giveaway","url":"https://www.gamerpower.com/open/n-a","type":"free","platform":"itch.io","price":"Free","was":"$4.99","img":null,"end":null,"checked":"2026-11-29","tags":["lowend"]},
+ {"title":"Cyberpunk 2077","url":"https://store.steampowered.com/app/1091500","type":"deal","platform":"Steam","price":"$17.99","was":null,"discount":"-70%","img":"https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg","end":null,"checked":"2026-11-29","tags":["high"]},
+ {"title":"Red Dead Redemption 2","url":"https://store.steampowered.com/app/1174180","type":"deal","platform":"Steam","price":"$14.99","was":null,"discount":"-75%","img":"https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg","end":null,"checked":"2026-11-29","tags":["high"]}
+]
+<!-- DAILY_GAMES_END -->
+                </script>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="daily-games"></div>
+                <p id="g-empty" class="hidden text-center text-sm text-slate-400 py-8">No games match right now. Try another filter.</p>
+            </section>
+
+            <!-- SECTION: COMPETITIVE LOADOUT GENERATOR -->
+            <section id="meta-builds" class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex items-center justify-between pb-5 border-b border-slate-800 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-lg">⚔️</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white font-display tracking-wide">Mythic+ & Raid Meta Build Deck</h2>
+                            <p class="text-xs text-slate-300 mt-0.5">Select a class archetype to view verified stat weights, consumables, and copy talent strings.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLASS SELECTOR PILLS -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-xs">
+                    <button onclick="loadSpec('paladin')" id="btn-paladin" class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-pink-500 text-pink-400 font-bold transition flex items-center justify-center gap-2">
+                        <span>🛡️</span> Paladin
+                    </button>
+                    <button onclick="loadSpec('dh')" id="btn-dh" class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-purple-500 text-purple-400 font-bold transition flex items-center justify-center gap-2">
+                        <span>⚔️</span> Demon Hunter
+                    </button>
+                    <button onclick="loadSpec('mage')" id="btn-mage" class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-sky-400 text-sky-400 font-bold transition flex items-center justify-center gap-2">
+                        <span>❄️</span> Frost Mage
+                    </button>
+                    <button onclick="loadSpec('dk')" id="btn-dk" class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-rose-600 text-rose-500 font-bold transition flex items-center justify-center gap-2">
+                        <span>💀</span> Death Knight
+                    </button>
+                </div>
+
+                <!-- ACTIVE LOADOUT DETAIL CARD -->
+                <div class="p-6 sm:p-7 rounded-2xl bg-[#030712] border border-slate-800/80" id="spec-card" style="border-left: 4px solid #F58CBA;">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-mono font-bold">Verified Loadout</span>
+                        <span class="text-xs font-mono font-bold text-amber-300" id="spec-name">Retribution Paladin</span>
+                    </div>
+
+                    <h3 class="text-xl sm:text-2xl font-bold mb-2 text-white font-display" id="guide-title">Divine Storm Burst M+ Build</h3>
+                    <p class="text-slate-300 text-xs sm:text-sm mb-5 leading-relaxed" id="guide-desc">
+                        Specialized for high burst AoE on Fortified trash packs with Cleanse Toxins utility.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5 text-xs">
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <p class="text-[11px] uppercase font-mono font-bold tracking-wider text-slate-300 mb-1">Stat Priority</p>
+                            <span class="text-amber-400 font-bold font-mono" id="stat-priority">Item Level > Haste >= Mastery > Crit</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                            <p class="text-[11px] uppercase font-mono font-bold tracking-wider text-slate-300 mb-1">Top Consumables</p>
+                            <span class="text-emerald-400 font-bold font-mono" id="consumables">Flask of Chaos • Tempered Potion</span>
+                        </div>
+                    </div>
+
+                    <div class="code-box p-4 rounded-xl text-xs text-slate-300">
+                        <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800 text-[11px] text-slate-300 font-mono">
+                            <span>Import String for In-Game Talent UI</span>
+                            <span class="text-emerald-400">Ready to Import</span>
+                        </div>
+                        <pre class="whitespace-pre-wrap font-mono text-emerald-400 overflow-x-auto text-[11px] leading-relaxed select-all" id="talent-string">BYEAAAAAAAAAAAAAAAAAAAAAAAAAAgQCp0SjkIpkERik0SEAAAAAAAAAAAgEJRSSkWgIJRCA</pre>
+                        <button onclick="copyToClipboard('talent-string', this)" class="mt-4 w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-amber-500/20 to-amber-600/20 hover:from-amber-500/30 hover:to-amber-600/30 text-amber-300 border border-amber-500/40 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2">
+                            📋 Copy Talent Import String
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: KEYSTONE DUNGEON PUSH TIER LIST -->
+            <section id="dungeon-radar" class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex items-center justify-between pb-5 border-b border-slate-800 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-lg">🏆</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-white font-display tracking-wide">Mythic+ Push Tier List & Affixes</h2>
+                            <p class="text-xs text-slate-300 mt-0.5">Dungeon route viability based on current seasonal affixes.</p>
+                        </div>
+                    </div>
+                    <span class="text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-bold font-mono">
+                        Week Active
+                    </span>
+                </div>
+
+                <div class="space-y-3 text-xs">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold font-mono">Tier S</span>
+                            <span class="text-white font-bold text-sm">The Stonevault • Dawnbreaker</span>
+                        </div>
+                        <span class="text-slate-300 font-mono">Clean mob grouping, forgiving timer margins</span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20 gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold font-mono">Tier A</span>
+                            <span class="text-white font-bold text-sm">Ara-Kara • City of Threads</span>
+                        </div>
+                        <span class="text-slate-300 font-mono">Requires coordinate interrupts & dispels</span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-rose-500/5 border border-rose-500/20 gap-2">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold font-mono">Tier B</span>
+                            <span class="text-white font-bold text-sm">Grim Batol • Siege of Boralus</span>
+                        </div>
+                        <span class="text-slate-300 font-mono">Severe fortified mob spikes; high team damage</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- SIDEBAR UTILITIES (4 COLS) -->
+        <aside class="lg:col-span-4 space-y-8 lg:sticky lg:top-24">
+
+            <!-- SIDEBAR: LIVE ECONOMY & SERVERS -->
+            <div class="glass-card rounded-3xl p-6 sm:p-7">
+                <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
+                    <span class="text-xs uppercase font-mono font-bold text-slate-300 flex items-center gap-2">
+                        <span>⚡</span> Live Economy & Servers
+                    </span>
+                    <span class="text-[11px] text-emerald-400 font-mono font-bold">Active</span>
+                </div>
+                <div class="space-y-3.5 text-xs font-mono">
+                    <div class="flex justify-between items-center border-b border-slate-800/80 pb-2.5">
+                        <span class="text-slate-300">WoW US / EU Realms</span>
+                        <span class="text-emerald-400 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Online</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-slate-800/80 pb-2.5">
+                        <span class="text-slate-300">Steam Network</span>
+                        <span class="text-emerald-400 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Normal</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-slate-800/80 pb-2.5">
+                        <span class="text-slate-300">PoE 2 Divine Ratio</span>
+                        <span class="text-amber-300 font-bold">140c</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-300">WoW Token (Live)</span>
+                        <span class="text-amber-400 font-bold" id="side-token">314,500 Gold</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIDEBAR: INDUSTRY NEWS -->
+            <div class="glass-card rounded-3xl p-6 sm:p-7">
+                <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
+                    <span class="text-xs uppercase font-mono font-bold text-slate-300 flex items-center gap-2">
+                        <span>📰</span> Industry News & Updates
+                    </span>
+                    <span class="text-[11px] text-cyan-400 font-mono font-bold">Daily Stream</span>
+                </div>
+                <div class="space-y-3 text-xs max-h-[500px] overflow-y-auto custom-scroll pr-1" id="news-feed">
+<!-- DAILY_NEWS_START -->
+                    <div class='p-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-900 border border-slate-800 transition'>
+                        <a href='https://www.pcgamer.com/games/action/leaked-footage-shows-an-early-look-at-eas-canceled-star-wars-game-codenamed-orca-which-would-have-reused-assets-from-the-previous-star-wars-game-ea-canceled-but-was-canned-in-favor-of-a-different-star-wars-game-which-was-then-also-canceled/' target='_blank' rel='noopener noreferrer' class='font-bold text-white hover:text-cyan-400 transition text-sm block leading-snug'>
+                            Leaked footage shows an early look at EA's canceled Star Wars game codenamed Orca
+                        </a>
+                        <div class='flex items-center justify-between mt-2 text-[11px] text-slate-300 font-mono'>
+                            <span class='text-cyan-400 font-semibold'>● PC Gamer</span>
+                            <span>Daily Feed</span>
+                        </div>
+                    </div>
+                    <div class='p-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-900 border border-slate-800 transition'>
+                        <a href='https://www.pcgamer.com/games/horror/no-you-wont-be-able-to-kill-the-alien-in-alien-isolation-2-you-cant-escape-you-cant-kill-it/' target='_blank' rel='noopener noreferrer' class='font-bold text-white hover:text-cyan-400 transition text-sm block leading-snug'>
+                            No, you won't be able to kill the alien in Alien Isolation 2: 'You can't escape, you can't kill it'
+                        </a>
+                        <div class='flex items-center justify-between mt-2 text-[11px] text-slate-300 font-mono'>
+                            <span class='text-cyan-400 font-semibold'>● PC Gamer</span>
+                            <span>Daily Feed</span>
+                        </div>
+                    </div>
+                    <div class='p-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-900 border border-slate-800 transition'>
+                        <a href='https://www.pcgamer.com/games/grand-theft-auto/rockstar-knows-gta-6-players-might-reject-the-morality-system-but-believes-it-changes-what-gta-can-be/' target='_blank' rel='noopener noreferrer' class='font-bold text-white hover:text-cyan-400 transition text-sm block leading-snug'>
+                            Rockstar knows GTA 6 players might 'reject' the morality system, but believes it changes what GTA can be
+                        </a>
+                        <div class='flex items-center justify-between mt-2 text-[11px] text-slate-300 font-mono'>
+                            <span class='text-cyan-400 font-semibold'>● PC Gamer</span>
+                            <span>Daily Feed</span>
+                        </div>
+                    </div>
+<!-- DAILY_NEWS_END -->
+                </div>
+            </div>
+
+            <!-- SIDEBAR: COMMUNITY SUPPORT & LAB -->
+            <div class="glass-card rounded-3xl p-6 sm:p-7 border-l-4" style="border-left-color: #f59e0b;">
+                <p class="text-xs uppercase font-mono font-bold mb-3 text-amber-400 flex items-center gap-1.5">
+                    <span>💎</span> Support the Research Lab
+                </p>
+                <div class="space-y-3.5 text-xs">
+                    <div>
+                        <p class="text-slate-300 mb-1 text-[11px] font-mono">Smart Chain (BEP20 / ERC20)</p>
+                        <p class="font-mono text-slate-200 break-all bg-black/60 p-2.5 rounded-xl border border-slate-800 text-[11px]">0x30ce31b427707335343b43708a35b20955f1763c</p>
+                    </div>
+                    <a href="https://www.binance.com/activity/referral-entry/CPA?ref=CPA_00LPXS1YYG" target="_blank" rel="noopener noreferrer" class="w-full text-center block px-4 py-2.5 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-400 hover:bg-amber-500/20 transition text-sm font-bold font-mono">
+                        📊 Create Binance Account (Ref Bonus) ↗
+                    </a>
+                </div>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- SEO FAQ SECTION -->
+    <section id="faq" class="glass-card rounded-3xl p-6 sm:p-10 border border-slate-800">
+        <div class="max-w-3xl mb-8">
+            <span class="text-xs uppercase font-mono font-bold tracking-wider text-cyan-400">Frequently Asked Questions</span>
+            <h2 class="text-2xl font-bold text-white font-display mt-1">Finding Free Games, Releases & Meta Builds</h2>
+            <p class="text-xs text-slate-300 mt-1">Common questions indexed for quick reference and search navigation.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs leading-relaxed">
+            <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+                <h3 class="font-bold text-white text-sm mb-2 flex items-center gap-2">
+                    <span class="text-cyan-400">Q:</span> How often are free PC games updated?
+                </h3>
+                <p class="text-slate-300">
+                    Our automated agent runs daily scans across Steam, GamerPower, and community feeds to capture 100% free claimable PC promotions before they expire.
+                </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+                <h3 class="font-bold text-white text-sm mb-2 flex items-center gap-2">
+                    <span class="text-cyan-400">Q:</span> How do I import the talent build string?
+                </h3>
+                <p class="text-slate-300">
+                    Click the <strong>Copy Talent Import String</strong> button. Open your in-game Talents tree, click the bottom-left dropdown, select "Import", and press <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">Ctrl+V</kbd>.
+                </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+                <h3 class="font-bold text-white text-sm mb-2 flex items-center gap-2">
+                    <span class="text-cyan-400">Q:</span> Are the games 100% free to keep forever?
+                </h3>
+                <p class="text-slate-300">
+                    Yes. Items tagged with <span class="text-emerald-400 font-bold font-mono">100% FREE</span> are permanent license promotions on stores like Steam, Epic Games Store, and GOG that remain in your library permanently once claimed.
+                </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+                <h3 class="font-bold text-white text-sm mb-2 flex items-center gap-2">
+                    <span class="text-cyan-400">Q:</span> Where can I find discounted games?
+                </h3>
+                <p class="text-slate-300">
+                    Check the Steam store and official publisher sales. Prices and discounts can change, so confirm the final price on the store page before you buy.
+                </p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- PROFESSIONAL SITE FOOTER -->
+<footer class="mt-20 border-t border-slate-800/80 bg-[#020306] py-10 text-xs text-slate-500">
+    <div class="max-w-[1700px] mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+            <span class="font-display font-black text-slate-200">OMNIGAMING INTEL</span>
+            <span class="text-slate-700">|</span>
+            <span>Independent Competitive Gaming Radar & Free Games Index</span>
+        </div>
+        <div class="flex flex-wrap gap-6 font-mono text-[11px]">
+            <a href="/about.html" class="hover:text-cyan-400 transition">About Project</a>
+            <a href="/privacy.html" class="hover:text-cyan-400 transition">Privacy Policy</a>
+            <a href="/terms.html" class="hover:text-cyan-400 transition">Terms of Service</a>
+        </div>
+        <p class="font-mono text-[11px] text-slate-600">© 2026 OmniGaming Intel. Powered by autonomous updates.</p>
+    </div>
+</footer>
+
+<!-- INTERACTIVE SCRIPTS -->
+<script>
+const specDatabase = {
+    paladin: {
+        name: "Retribution Paladin",
+        title: "Divine Storm Burst M+ Build",
+        desc: "Specialized for high burst AoE on Fortified trash packs with Cleanse Toxins utility.",
+        stats: "Item Level > Haste >= Mastery > Crit",
+        consumables: "Flask of Chaos • Tempered Potion",
+        talents: "BYEAAAAAAAAAAAAAAAAAAAAAAAAAAgQCp0SjkIpkERik0SEAAAAAAAAAAAgEJRSSkWgIJRCA",
+        color: "#F58CBA"
+    },
+    dh: {
+        name: "Havoc Demon Hunter",
+        title: "Essence Break High-Mobility M+",
+        desc: "Unmatched mobility, frequent burst windows, and high defensive dodge during dangerous affix pulls.",
+        stats: "Item Level > Haste >= Crit > Mastery",
+        consumables: "Flask of Alchemical Chaos • Tempered Potion",
+        talents: "BEkAAAAAAAAAAAAAAAAAAAAAAQSKhUSLCSikkEJtk0SEJJBJJJlkEAAAAAQAAAEplkGAAAA",
+        color: "#A330C9"
+    },
+    mage: {
+        name: "Frost Mage",
+        title: "Glacial Spike Control Loadout",
+        desc: "Superior ranged slow controls, pack kiting, and single-target priority damage on Fortified lieutenants.",
+        stats: "Item Level > Haste > Mastery = Versatility",
+        consumables: "Flask of Saving Graces • Algari Mana Potion",
+        talents: "BAEAAAAAAAAAAAAAAAAAAAAAAQSKJtkkElolERSLJJJBAAAAAAAAAASkEkkkEJSCpFAAAA",
+        color: "#3FC7EB"
+    },
+    dk: {
+        name: "Frost Death Knight",
+        title: "Breath of Sindragosa Cleave",
+        desc: "Massive pull wipe potential with Anti-Magic Zone group protection against heavy magical affix mechanics.",
+        stats: "Item Level > Mastery > Critical Strike >= Haste",
+        consumables: "Flask of Chaos • Heavy Vicious Rune",
+        talents: "BsPAAAAAAAAAAAAAAAAAAAAAAAgAJSKRikkkESSiUSkAAAAAkIhEkERSSSikkEkkkAAAA",
+        color: "#C41E3A"
+    }
+};
+
+function loadSpec(key) {
+    const data = specDatabase[key];
+    if (!data) return;
+    document.getElementById("spec-name").textContent = data.name;
+    document.getElementById("guide-title").textContent = data.title;
+    document.getElementById("guide-desc").textContent = data.desc;
+    document.getElementById("stat-priority").textContent = data.stats;
+    document.getElementById("consumables").textContent = data.consumables;
+    document.getElementById("talent-string").textContent = data.talents;
+    const card = document.getElementById("spec-card");
+    card.style.borderLeft = `4px solid ${data.color}`;
+    card.style.boxShadow = `0 10px 30px ${data.color}15`;
 }
 
-SITE_URL = "https://autonomous-portfolio-2026.live"
-TELEGRAM_CHANNEL = os.getenv("TELEGRAM_CHAT_ID", "@AII2026futher")
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
-
-MAX_GAMES = 12
-
-# Hand-edited data files (optional, same folder as this script):
-#   codes.json     -> list of promo / redeem codes (see load_codes)
-#   events.json    -> list of {"name": "...", "at": "2026-12-02T04:00:00Z"}
-#   game_tags.json -> {"lowercase game title": ["lowend", "coop", "high", "deck"]}
-CODES_FILE = "codes.json"
-EVENTS_FILE = "events.json"
-TAGS_FILE = "game_tags.json"
-
-
-def now_utc():
-    return datetime.now(timezone.utc)
-
-
-def today_iso():
-    return now_utc().strftime("%Y-%m-%d")
-
-
-def load_json_file(path, default):
-    if not os.path.exists(path):
-        return default
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except Exception as e:
-        print(f"Notice: could not read {path} ({e})")
-        return default
-
-
-def parse_date(value):
-    """GamerPower gives 'YYYY-MM-DD HH:MM:SS' or 'N/A'. Returns 'YYYY-MM-DD' or None."""
-    if not value or not isinstance(value, str):
-        return None
-    m = re.match(r"(\d{4}-\d{2}-\d{2})", value.strip())
-    return m.group(1) if m else None
-
-
-def is_expired(end_iso):
-    if not end_iso:
-        return False
-    return end_iso < today_iso()
-
-
-def to_json_block(data):
-    """JSON safe to embed inside <script type="application/json"> (no </script> or <!-- breakouts)."""
-    text = json.dumps(data, ensure_ascii=False, indent=1)
-    return text.replace("<", "\\u003c").replace(">", "\\u003e")
-
-
-# ─────────────────────────────────────────────
-# 1. FREE GAMES, DROPS & STEAM DEALS (JSON for the site)
-# ─────────────────────────────────────────────
-def get_games():
-    """
-    Returns a list of game dicts matching the fields index.html expects:
-    title, url, type (free|deal|drop), platform, price, was, discount,
-    img, end (YYYY-MM-DD or None), checked, tags
-    """
-    games = []
-    checked = today_iso()
-
-    # A) GamerPower: free games + loot drops
-    try:
-        r = requests.get("https://www.gamerpower.com/api/giveaways?platform=pc", headers=HEADERS, timeout=10)
-        if r.status_code == 200:
-            for item in r.json():
-                if item.get("status") and item["status"].lower() != "active":
-                    continue
-                end = parse_date(item.get("end_date"))
-                if is_expired(end):
-                    continue
-                kind = (item.get("type") or "").lower()
-                if kind == "beta":
-                    continue
-                worth = item.get("worth", "N/A")
-                is_drop = kind == "loot"
-                games.append({
-                    "title": item.get("title", "Free Claim"),
-                    "url": item.get("open_giveaway_url") or item.get("gamerpower_url"),
-                    "type": "drop" if is_drop else "free",
-                    "platform": item.get("platforms") or "PC",
-                    "price": "Free" if not is_drop else "Free loot",
-                    "was": worth if worth and worth != "N/A" else None,
-                    "img": item.get("image") or item.get("thumbnail"),
-                    "end": end,
-                    "checked": checked,
-                    "tags": [],
-                })
-    except Exception as e:
-        print(f"Notice: GamerPower feed skipped ({e})")
-
-    # B) Steam specials
-    try:
-        r = requests.get("https://store.steampowered.com/api/featuredcategories/?l=english", headers=HEADERS, timeout=10)
-        if r.status_code == 200:
-            data = r.json()
-            for item in data.get("specials", {}).get("items", []):
-                discount = item.get("discount_percent", 0)
-                if discount <= 0:
-                    continue
-                app_id = item.get("id")
-                exp = item.get("discount_expiration")
-                end = None
-                if exp:
-                    end = datetime.fromtimestamp(int(exp), tz=timezone.utc).strftime("%Y-%m-%d")
-                    if is_expired(end):
-                        continue
-                games.append({
-                    "title": item.get("name"),
-                    "url": f"https://store.steampowered.com/app/{app_id}",
-                    "type": "deal",
-                    "platform": "Steam",
-                    "price": f"${item.get('final_price', 0) / 100:.2f}",
-                    "was": None,
-                    "discount": f"-{discount}%",
-                    "img": item.get("header_image") or f"https://cdn.akamai.steamstatic.com/steam/apps/{app_id}/header.jpg",
-                    "end": end,
-                    "checked": checked,
-                    "tags": [],
-                })
-    except Exception as e:
-        print(f"Notice: Steam specials feed skipped ({e})")
-
-    # De-duplicate by title, apply tag overrides
-    overrides = {k.lower(): v for k, v in load_json_file(TAGS_FILE, {}).items()}
-    seen, unique = set(), []
-    for g in games:
-        key = (g["title"] or "").strip().lower()
-        if not key or not g["url"] or key in seen:
-            continue
-        seen.add(key)
-        g["tags"] = overrides.get(key, g["tags"])
-        unique.append(g)
-
-    # Order: free first, then drops, then deals; soonest-ending first inside each group
-    order = {"free": 0, "drop": 1, "deal": 2}
-    unique.sort(key=lambda g: (order[g["type"]], g["end"] or "9999-12-31"))
-
-    # Keep a balanced mix so deals don't crowd out free games
-    free = [g for g in unique if g["type"] == "free"][:6]
-    drops = [g for g in unique if g["type"] == "drop"][:3]
-    deals = [g for g in unique if g["type"] == "deal"][:3]
-    return (free + drops + deals)[:MAX_GAMES]
-
-
-# ─────────────────────────────────────────────
-# 2. PROMO CODES & EVENTS (from your own JSON files)
-# ─────────────────────────────────────────────
-def load_codes():
-    """
-    codes.json example:
-    [{"game": "Delta Force", "reward": "500 Coins", "code": "ABC123",
-      "verified": "2026-11-29", "expires": null, "status": "active",
-      "url": "https://..."}]
-    Expired codes (status=expired or past expires date) stay in the file and
-    show up in the site's archive. Only add codes you have verified yourself.
-    """
-    codes = load_json_file(CODES_FILE, [])
-    clean = []
-    for c in codes:
-        if not isinstance(c, dict) or not c.get("code") or not c.get("game"):
-            continue
-        exp = c.get("expires")
-        if exp and is_expired(exp):
-            c["status"] = "expired"
-        c.setdefault("status", "active")
-        c.setdefault("reward", "")
-        c.setdefault("verified", None)
-        c.setdefault("expires", None)
-        c.setdefault("url", None)
-        clean.append(c)
-    return clean
-
-
-def load_events():
-    """events.json: only keep future events."""
-    events = load_json_file(EVENTS_FILE, [])
-    future = []
-    for e in events:
-        try:
-            at = datetime.fromisoformat(str(e["at"]).replace("Z", "+00:00"))
-            if at > now_utc():
-                future.append({"name": e["name"], "at": e["at"]})
-        except Exception:
-            continue
-    return future
-
-
-# ─────────────────────────────────────────────
-# 3. LIVE GAME ECONOMY (WOW TOKEN)
-# ─────────────────────────────────────────────
-def get_wow_token():
-    urls = [
-        "https://wowtokenprice.com/api/v1/tokens/prices",
-        "https://data.wowtoken.app/snapshot/us.json",
-    ]
-    for url in urls:
-        try:
-            r = requests.get(url, headers=HEADERS, timeout=6)
-            if r.status_code == 200:
-                data = r.json()
-                price = data.get("price")
-                if not price and ("us" in data or "US" in data):
-                    sub = data.get("us") or data.get("US")
-                    price = sub.get("price") if isinstance(sub, dict) else sub
-                if price:
-                    clean = int(float(str(price).replace(",", "")))
-                    return f"{clean:,} Gold"
-        except Exception:
-            continue
-    return None  # keep whatever is already on the page
-
-
-# ─────────────────────────────────────────────
-# 4. DAILY GAMING NEWS
-# ─────────────────────────────────────────────
-def get_live_game_news():
-    feeds = [
-        ("PC Gamer", "https://www.pcgamer.com/rss/"),
-        ("Steam News", "https://store.steampowered.com/news/rss"),
-    ]
-    news_items = []
-    for source_name, feed_url in feeds:
-        try:
-            r = requests.get(feed_url, headers=HEADERS, timeout=6)
-            if r.status_code == 200:
-                titles = re.findall(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", r.text)
-                links = re.findall(r"<link>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</link>", r.text)
-                for t, l in zip(titles[1:4], links[1:4]):
-                    clean_title = re.sub(r"<[^>]+>", "", t).strip()
-                    clean_link = l.strip()
-                    if clean_title and clean_link.startswith("http"):
-                        news_items.append({"title": clean_title, "link": clean_link, "source": source_name})
-                    if len(news_items) >= 4:
-                        break
-        except Exception:
-            continue
-        if len(news_items) >= 4:
-            break
-
-    if not news_items:
-        return ""
-
-    cards = []
-    for item in news_items[:4]:
-        title = html.escape(item["title"][:70])
-        link = html.escape(item["link"], quote=True)
-        cards.append(
-            f"                    <div class='p-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-900 border border-slate-800 transition'>\n"
-            f"                        <a href='{link}' target='_blank' rel='noopener noreferrer' class='font-bold text-white hover:text-cyan-400 transition text-xs block leading-snug'>\n"
-            f"                            {title}...\n"
-            f"                        </a>\n"
-            f"                        <div class='flex items-center justify-between mt-2 text-[10px] text-slate-400 font-mono'>\n"
-            f"                            <span class='text-cyan-400 font-semibold'>● {html.escape(item['source'])}</span>\n"
-            f"                            <span>Daily Feed</span>\n"
-            f"                        </div>\n"
-            f"                    </div>"
-        )
-    return "\n".join(cards)
-
-
-# ─────────────────────────────────────────────
-# 5. TELEGRAM BROADCAST (deep-links into the site)
-# ─────────────────────────────────────────────
-def send_telegram_update(date_str, token_price, games, codes):
-    if not TELEGRAM_BOT_TOKEN:
-        print("ℹ️ Telegram: TELEGRAM_BOT_TOKEN not set. Skipping channel broadcast.")
-        return
-
-    live_codes = [c for c in codes if c["status"] == "active"]
-    free = [g for g in games if g["type"] == "free"][:3]
-    drops = [g for g in games if g["type"] == "drop"][:2]
-
-    lines = [
-        "🎮 <b>OMNIGAMING INTEL DAILY RADAR</b>",
-        f"📅 <i>{html.escape(date_str)}</i>",
-    ]
-    if token_price:
-        lines.append(f"🪙 <b>WoW Token:</b> <code>{html.escape(token_price)}</code>")
-
-    if live_codes:
-        lines += ["", f"🔑 <b>{len(live_codes)} active promo code(s):</b> <a href='{SITE_URL}/#codes'>Copy them here</a>"]
-
-    if free:
-        lines += ["", "🎁 <b>FREE TO CLAIM:</b>"]
-        for g in free:
-            end = f" • ends {g['end']}" if g.get("end") else ""
-            lines.append(f"🔥 <a href='{html.escape(g['url'], quote=True)}'>{html.escape(g['title'])}</a>{end}")
-
-    if drops:
-        lines += ["", "📺 <b>LOOT DROPS:</b>"]
-        for g in drops:
-            end = f" • ends {g['end']}" if g.get("end") else ""
-            lines.append(f"🎯 <a href='{html.escape(g['url'], quote=True)}'>{html.escape(g['title'])}</a>{end}")
-
-    lines += [
-        "",
-        f"🌐 <a href='{SITE_URL}/#free-drops'>All free drops</a> • <a href='{SITE_URL}/#codes'>Promo codes</a>",
-    ]
-
-    payload = {
-        "chat_id": TELEGRAM_CHANNEL,
-        "text": "\n".join(lines),
-        "parse_mode": "HTML",
-        "disable_web_page_preview": True,
+function copyToClipboard(elementId, btn) {
+    const text = document.getElementById(elementId).textContent;
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showSuccess(btn)).catch(() => fallbackCopy(text, btn));
+    } else {
+        fallbackCopy(text, btn);
     }
-    try:
-        res = requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", json=payload, timeout=10)
-        if res.status_code == 200:
-            print(f"✅ Telegram: broadcast sent to {TELEGRAM_CHANNEL}")
-        else:
-            print(f"⚠️ Telegram response ({res.status_code}): {res.text}")
-    except Exception as e:
-        print(f"❌ Telegram broadcast error: {e}")
+}
 
+function fallbackCopy(text, btn) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+        document.execCommand("copy");
+        showSuccess(btn);
+    } catch (e) {
+        btn.innerHTML = "❌ Copy Failed";
+    }
+    document.body.removeChild(textarea);
+}
 
-# ─────────────────────────────────────────────
-# 6. SITE BUILDER
-# ─────────────────────────────────────────────
-def replace_block(content, start, end, new_text):
-    """Replace text between two HTML-comment markers. Uses a function so backslashes in new_text are safe."""
-    pattern = re.compile(rf"({re.escape(start)}).*?({re.escape(end)})", re.DOTALL)
-    if not pattern.search(content):
-        print(f"⚠️ Marker {start} not found in index.html. Skipped.")
-        return content
-    return pattern.sub(lambda m: f"{m.group(1)}\n{new_text}\n{m.group(2)}", content, count=1)
+function showSuccess(btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = "✅ Copied to Clipboard!";
+    btn.classList.add("bg-emerald-500/30", "text-emerald-200", "border-emerald-500/50");
+    setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.classList.remove("bg-emerald-500/30", "text-emerald-200", "border-emerald-500/50");
+    }, 2000);
+}
+</script>
 
+<script>
+(function () {
+    var el = document.getElementById('last-updated');
+    if (el) {
+        el.textContent = 'Updated ' + new Date().toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+    }
+})();
+</script>
 
-def update_site():
-    if not os.path.exists("index.html"):
-        print("❌ Error: index.html not found.")
-        return
+<script>
+(function(){
+  var raw=document.getElementById('games-data'); if(!raw) return;
+  var games=[]; try{games=JSON.parse(raw.textContent.replace(/<!--.*?-->/g,''));}catch(e){}
+  var today=new Date(); today.setHours(0,0,0,0);
+  var DAY=864e5, filter='all', q='';
+  var esc=function(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML;};
+  var daysLeft=function(g){return g.end?Math.ceil((new Date(g.end+'T23:59:59')-today)/DAY):null;};
+  // Auto-hide expired giveaways
+  games=games.filter(function(g){var d=daysLeft(g);return d===null||d>=0;});
+  function fmt(d){return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+  function match(g){
+    var d=daysLeft(g);
+    if(filter==='free'&&g.type!=='free')return false;
+    if(filter==='deal'&&g.type!=='deal')return false;
+    if(filter==='ending'&&!(d!==null&&d<=3))return false;
+    if(filter==='drop'&&g.type!=='drop')return false;
+    if((filter==='high'||filter==='deck')&&(g.tags||[]).indexOf(filter)<0)return false;
+    if(filter==='lowend'&&(g.tags||[]).indexOf('lowend')<0)return false;
+    if(filter==='coop'&&(g.tags||[]).indexOf('coop')<0)return false;
+    return !q||(g.title+' '+g.platform).toLowerCase().indexOf(q)>-1;
+  }
+  function card(g){
+    var d=daysLeft(g), free=g.type==='free';
+    var badge=free?'<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border bg-emerald-500/20 text-emerald-400 border-emerald-500/30 font-mono">100% FREE</span>'
+                  :g.type==='drop'?'<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border bg-purple-500/20 text-purple-300 border-purple-500/30 font-mono">DROP</span>'
+                  :'<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border bg-amber-500/20 text-amber-400 border-amber-500/30 font-mono">ON SALE</span>';
+    var price=g.type==='drop'?esc(g.price||'Reward'):free?('Free'+(g.was?' (Was '+esc(g.was)+')':'')):((g.discount?esc(g.discount)+' ':'')+'('+esc(g.price)+')');
+    var endTxt=g.end?(d<=3?'<span class="text-amber-300 font-bold">⏳ Ends '+fmt(g.end)+(d===0?' (today)':' ('+d+'d left)')+'</span>':'Ends '+fmt(g.end)):'End date not listed';
+    var img=g.img?'<img src="'+esc(g.img)+'" alt="'+esc(g.title)+' cover" loading="lazy" class="w-full h-36 object-cover" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'h-36 flex items-center justify-center text-4xl bg-gradient-to-br from-slate-800 to-slate-900\',textContent:\'🎮\'}))">'
+               :'<div class="h-36 flex items-center justify-center text-4xl bg-gradient-to-br from-slate-800 to-slate-900">🎮</div>';
+    return '<div class="glass-card rounded-2xl border border-slate-800 overflow-hidden flex flex-col group">'+img+
+      '<div class="p-4 flex flex-col flex-1 justify-between"><div><div class="flex items-center justify-between mb-2">'+badge+
+      '<span class="text-xs font-mono text-emerald-400 font-bold">'+price+'</span></div>'+
+      '<a href="'+esc(g.url)+'" target="_blank" rel="noopener noreferrer" class="font-bold text-white group-hover:text-cyan-400 transition text-sm block leading-snug">'+esc(g.title)+'</a>'+
+      '<p class="text-[11px] font-mono text-slate-300 mt-2">'+endTxt+'</p></div>'+
+      '<div class="mt-3 text-[11px] text-slate-300 flex items-center justify-between border-t border-slate-800/80 pt-2 font-mono">'+
+      '<span>● '+esc(g.platform)+' • Checked '+(g.checked?fmt(g.checked):'—')+'</span>'+
+      '<a href="'+esc(g.url)+'" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-semibold">Get Game ↗</a></div></div></div>';
+  }
+  function render(){
+    var list=games.filter(match);
+    document.getElementById('daily-games').innerHTML=list.map(card).join('');
+    document.getElementById('g-empty').classList.toggle('hidden',list.length>0);
+    document.getElementById('g-count').textContent=list.length+' of '+games.length+' games shown';
+  }
+  document.getElementById('g-search').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();render();});
+  document.getElementById('g-filters').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-f]'); if(!b)return; filter=b.dataset.f;
+    this.querySelectorAll('.gf').forEach(function(x){x.classList.toggle('on',x===b);}); render();
+  });
+  render();
+})();
+</script>
+<script>
+(function(){
+  var esc=function(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML;};
+  var read=function(id){try{return JSON.parse(document.getElementById(id).textContent.replace(/<!--.*?-->/g,''));}catch(e){return [];}};
+  var today=new Date();today.setHours(0,0,0,0);
+  var fmt=function(d){return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});};
 
-    today_str = now_utc().strftime("%B %d, %Y")
-    print(f"\n[OmniGaming Daily Agent] Running for {today_str}...")
+  // ---- Code vault
+  var codes=read('codes-data');
+  var isExpired=function(c){return c.status==='expired'||(c.expires&&new Date(c.expires+'T23:59:59')<today);};
+  var card=function(c,dead){
+    return '<div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 flex flex-col gap-2">'+
+      '<div class="flex items-center justify-between"><span class="text-[11px] font-mono font-bold text-cyan-300">'+esc(c.game)+'</span>'+
+      (dead?'<span class="text-[11px] font-mono font-bold text-rose-400">EXPIRED</span>':'<span class="text-[11px] font-mono font-bold text-emerald-400">● ACTIVE</span>')+'</div>'+
+      '<p class="text-sm text-white font-semibold">'+esc(c.reward)+'</p>'+
+      '<div class="flex items-center gap-2"><code class="flex-1 truncate rounded-lg bg-black/40 border border-slate-800 px-3 py-2 text-emerald-400 font-mono text-xs select-all">'+esc(c.code)+'</code>'+
+      (dead?'':'<button class="copy-code px-3 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono font-bold text-xs" data-code="'+esc(c.code)+'">Copy</button>')+'</div>'+
+      '<div class="flex items-center justify-between text-[11px] font-mono text-slate-400"><span>Verified '+(c.verified?fmt(c.verified):'—')+(c.expires?' • Expires '+fmt(c.expires):'')+'</span>'+
+      (c.url&&!dead?'<a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-semibold">Redeem ↗</a>':'')+'</div></div>';
+  };
+  var live=codes.filter(function(c){return !isExpired(c);}), dead=codes.filter(isExpired);
+  document.getElementById('codes-active').innerHTML=live.map(function(c){return card(c,false);}).join('');
+  document.getElementById('codes-empty').classList.toggle('hidden',live.length>0);
+  if(dead.length){document.getElementById('codes-archive-wrap').classList.remove('hidden');
+    document.getElementById('codes-archive-n').textContent=dead.length;
+    document.getElementById('codes-archive').innerHTML=dead.map(function(c){return card(c,true);}).join('');}
+  document.getElementById('codes-active').addEventListener('click',function(e){
+    var b=e.target.closest('.copy-code');if(!b)return;var t=b.dataset.code;
+    var ok=function(){var o=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=o;},1800);};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok).catch(function(){fb(t,ok);});}else{fb(t,ok);}
+  });
+  function fb(t,ok){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(a);}
 
-    token_price = get_wow_token()
-    games = get_games()
-    news_html = get_live_game_news()
-    codes = load_codes()
-    events = load_events()
-
-    with open("index.html", "r", encoding="utf-8") as f:
-        content = f.read()
-
-    # Token price (only if we actually fetched one)
-    if token_price:
-        content = re.sub(r'(<span id="token-price"[^>]*>).*?(</span>)', lambda m: f"{m.group(1)}{token_price}{m.group(2)}", content)
-        content = re.sub(r'(<span[^>]*id="side-token"[^>]*>).*?(</span>)', lambda m: f"{m.group(1)}{token_price}{m.group(2)}", content)
-
-    content = re.sub(r'(<span id="last-updated"[^>]*>).*?(</span>)', lambda m: f"{m.group(1)}Updated: {today_str}{m.group(2)}", content)
-
-    # Games: never wipe the page if both feeds failed
-    if games:
-        content = replace_block(content, "<!-- DAILY_GAMES_START -->", "<!-- DAILY_GAMES_END -->", to_json_block(games))
-    else:
-        print("⚠️ No games fetched. Keeping previous games block.")
-
-    # Codes and events always rewritten from your JSON files (so expired items drop out)
-    content = replace_block(content, "<!-- CODES_START -->", "<!-- CODES_END -->", to_json_block(codes))
-    content = replace_block(content, "<!-- EVENTS_START -->", "<!-- EVENTS_END -->", to_json_block(events))
-
-    if news_html:
-        content = replace_block(content, "<!-- DAILY_NEWS_START -->", "<!-- DAILY_NEWS_END -->", news_html)
-
-    with open("index.html", "w", encoding="utf-8") as f:
-        f.write(content)
-
-    print(f"✅ index.html updated: {len(games)} games, {len(codes)} codes, {len(events)} events.")
-
-    send_telegram_update(today_str, token_price, games, codes)
-
-
-if __name__ == "__main__":
-    update_site()
+  // ---- Reset & event countdown bar (visitor's local timezone)
+  function nextDaily(h){var n=new Date(),t=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),h));if(t<=n)t=new Date(t.getTime()+864e5);return t;}
+  function nextWeekly(dow,h){var t=nextDaily(h);while(t.getUTCDay()!==dow)t=new Date(t.getTime()+864e5);return t;}
+  var ev=[{name:'WoW US daily reset',at:nextDaily(15),f:function(){return nextDaily(15);}},
+          {name:'WoW US weekly reset',at:nextWeekly(2,15),f:function(){return nextWeekly(2,15);}}];
+  read('events-data').forEach(function(e){var t=new Date(e.at);if(t>new Date())ev.push({name:e.name,at:t});});
+  var bar=document.getElementById('event-bar');
+  function left(ms){var s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+    return (d?d+'d ':'')+h+'h '+String(m).padStart(2,'0')+'m '+String(s%60).padStart(2,'0')+'s';}
+  function tick(){var now=new Date();
+    bar.innerHTML=ev.map(function(e){if(e.f&&e.at<=now)e.at=e.f();
+      return '<span class="shrink-0">⏱ <span class="text-slate-400">'+esc(e.name)+'</span> <b class="text-cyan-300">'+left(e.at-now)+'</b> <span class="text-slate-500">('+e.at.toLocaleString([], {weekday:'short',hour:'2-digit',minute:'2-digit'})+')</span></span>';}).join('');}
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
