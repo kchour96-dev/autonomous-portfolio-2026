@@ -11,7 +11,7 @@ HEADERS = {
 
 SITE_URL = "https://autonomous-portfolio-2026.live"
 TELEGRAM_CHANNEL = os.getenv("TELEGRAM_CHAT_ID", "@AII2026futher")
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_BOT_TOKEN = os.getenv("8756167860:AAG8I6z_rHWRdYYXaPZcIks9NV9iLpQnKRU", "")
 
 MAX_GAMES = 12
 
